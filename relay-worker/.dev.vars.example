@@ -1,0 +1,5 @@
+# Local `wrangler dev` only. Copy to .dev.vars (git-ignored) and replace
+# with FAKE values for local testing. Real secrets go through
+# `wrangler secret put`, never into files in the repo.
+LINE_CHANNEL_SECRET=fake-local-channel-secret
+POLL_TOKEN=fake-local-poll-token

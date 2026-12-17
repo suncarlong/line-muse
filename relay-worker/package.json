@@ -1,0 +1,10 @@
+{
+  "name": "line-investment-assistant-relay-worker",
+  "private": true,
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "type": "module"
+}

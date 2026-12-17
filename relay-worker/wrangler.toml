@@ -1,0 +1,21 @@
+# Cloudflare Worker config (example — replace placeholders before deploy).
+# Webhook URL: https://your-relay.example.workers.dev/webhook
+# Deploy steps: ../DEPLOY.md. Secrets are set with `wrangler secret put`
+# (names only here, never values):
+#   LINE_CHANNEL_SECRET   LINE channel secret (webhook signature verify)
+#   POLL_TOKEN            shared bearer token for VM /pull + /ack + /health
+name = "line-investment-assistant-relay"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "line-investment-assistant-relay"
+# Create the D1 database and apply schema.sql, then fill in database_id.
+# real database_id lives in the deploy helper / Cloudflare, not in repo.
+database_id = "00000000-0000-0000-0000-000000000000"
+
+# Daily cleanup of acked rows older than 7 days (03:17 UTC).
+[triggers]
+crons = ["17 3 * * *"]

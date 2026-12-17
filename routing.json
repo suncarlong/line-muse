@@ -1,0 +1,243 @@
+{
+  "_comment": "Routing config for the default RuleRouter. 2026-12-12: 群組指令集 commands（/簡報 /新聞 /查 /台股 /美股 /映射 /指數 /摘要 /風險 /幫助），簡報類需批准、查詢類直接回；自然語言觸發保留。",
+  "confidence_threshold": 0.5,
+  "chairman_on_low_confidence": true,
+  "mention_boost": 0.3,
+  "briefing_triggers": [
+    "簡報",
+    "今日新聞",
+    "整理今天",
+    "今日重大新聞",
+    "每日簡報"
+  ],
+  "briefing_roles": [
+    "news_editor",
+    "fundamental",
+    "technical",
+    "macro"
+  ],
+  "keyword_rules": [
+    {
+      "role": "macro",
+      "weight": 0.6,
+      "keywords": [
+        "利率",
+        "通膨",
+        "央行",
+        "Fed",
+        "匯率",
+        "景氣",
+        "GDP",
+        "升息",
+        "降息"
+      ]
+    },
+    {
+      "role": "fundamental",
+      "weight": 0.6,
+      "keywords": [
+        "財報",
+        "營收",
+        "EPS",
+        "毛利",
+        "法說",
+        "本益比",
+        "股利",
+        "10-K",
+        "10-Q"
+      ]
+    },
+    {
+      "role": "technical",
+      "weight": 0.6,
+      "keywords": [
+        "均線",
+        "支撐",
+        "壓力",
+        "量價",
+        "籌碼",
+        "法人",
+        "融資",
+        "K線",
+        "突破"
+      ]
+    },
+    {
+      "role": "risk",
+      "weight": 0.6,
+      "keywords": [
+        "風險",
+        "停損",
+        "回檔",
+        "波動",
+        "曝險",
+        "最壞",
+        "虧損"
+      ]
+    },
+    {
+      "role": "news_editor",
+      "weight": 0.6,
+      "keywords": [
+        "新聞",
+        "快訊",
+        "重大消息",
+        "頭條"
+      ]
+    },
+    {
+      "role": "devils_advocate",
+      "weight": 0.6,
+      "keywords": [
+        "反方",
+        "唱反調",
+        "漏洞",
+        "太樂觀",
+        "共識錯"
+      ]
+    }
+  ],
+  "weak_keywords": [
+    "股票",
+    "台股",
+    "美股",
+    "買",
+    "賣",
+    "投資",
+    "股價"
+  ],
+  "weak_weight": 0.25,
+  "commands": {
+    "/簡報": {
+      "intent": "daily_briefing",
+      "needs_approval": true,
+      "roles": [
+        "news_editor",
+        "fundamental",
+        "technical",
+        "macro"
+      ],
+      "usage": "/簡報",
+      "desc": "今日簡報（重點新聞、產業與指數趨勢）"
+    },
+    "/新聞": {
+      "intent": "news_digest",
+      "needs_approval": false,
+      "roles": [
+        "news_editor"
+      ],
+      "usage": "/新聞",
+      "desc": "重要新聞整理（國際優先，相同新聞已合併）"
+    },
+    "/查": {
+      "intent": "stock_query",
+      "needs_approval": false,
+      "roles": [
+        "technical"
+      ],
+      "arg": "stock_code",
+      "usage": "/查 <股號或代號>",
+      "desc": "台股看60分/日K均線；美股代號（如 AAPL）看1小時/4小時/日K"
+    },
+    "/台股": {
+      "intent": "tw_trend",
+      "needs_approval": false,
+      "roles": [
+        "fundamental",
+        "technical"
+      ],
+      "usage": "/台股",
+      "desc": "台股產業趨勢（只列明確成立的趨勢）"
+    },
+    "/美股": {
+      "intent": "us_trend",
+      "needs_approval": false,
+      "roles": [
+        "macro",
+        "fundamental"
+      ],
+      "usage": "/美股",
+      "desc": "美股熱門產業與代表股"
+    },
+    "/對照": {
+      "intent": "cross_market",
+      "needs_approval": false,
+      "roles": [
+        "macro",
+        "technical"
+      ],
+      "usage": "/對照",
+      "desc": "跨市場產業對照（台美日韓）"
+    },
+    "/指數": {
+      "intent": "index_trend",
+      "needs_approval": false,
+      "roles": [
+        "technical"
+      ],
+      "usage": "/指數",
+      "desc": "指數趨勢（加權、櫃買、美股、美元與匯率）"
+    },
+    "/專家": {
+      "intent": "experts_view",
+      "needs_approval": false,
+      "roles": [
+        "news_editor",
+        "fundamental",
+        "macro",
+        "technical",
+        "risk"
+      ],
+      "arg": "expert_role",
+      "usage": "/專家",
+      "desc": "五專家觀點（可打「專家 台股」「專家 風險」單看一個）"
+    },
+    "/摘要": {
+      "intent": "group_summary",
+      "needs_approval": true,
+      "roles": [
+        "news_editor",
+        "chairman"
+      ],
+      "usage": "/摘要",
+      "desc": "群組討論發言整理"
+    },
+    "/風險": {
+      "intent": "risk_review",
+      "needs_approval": true,
+      "roles": [
+        "risk",
+        "devils_advocate"
+      ],
+      "usage": "/風險",
+      "desc": "風險提醒與指數結構"
+    },
+    "/幫助": {
+      "intent": "command_help",
+      "needs_approval": false,
+      "roles": [
+        "chairman"
+      ],
+      "usage": "/幫助",
+      "desc": "指令清單"
+    },
+    "/批准": {
+      "intent": "approve_pending",
+      "needs_approval": false,
+      "roles": [
+        "chairman"
+      ],
+      "usage": "/批准",
+      "desc": "批准待發簡報並發到群組"
+    },
+    "/拒絕": {
+      "intent": "reject_pending",
+      "needs_approval": false,
+      "roles": [
+        "chairman"
+      ],
+      "usage": "/拒絕",
+      "desc": "拒絕待發簡報"
+    }
+  }
+}

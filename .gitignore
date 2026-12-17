@@ -1,0 +1,45 @@
+# Secrets & local config — never commit real values
+.env
+.env.*
+!.env.example
+.secrets/
+.dev.vars
+allowlist.env
+poll_token
+config.json
+routing.local.json
+
+# Runtime data
+data/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.pid
+heartbeat*
+briefing*.json
+discovery.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.venv*/
+.pytest_cache/
+
+# Node / Cloudflare
+node_modules/
+.wrangler/
+relay-worker/.dev.vars
+
+# Local scratch
+.tmp/
+.argos-home/
+*.tmp
+.DS_Store
+
+# Personal assets
+profile-avatar.jpg
+agents/memory/
+knowledge/*
+!knowledge/README.md

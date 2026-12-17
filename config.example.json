@@ -1,0 +1,21 @@
+{
+  "_comment": "Example only. Allowlists empty = fail-closed (reject everything). Real IDs and secrets never go in this file; secrets come from env / secure vault at runtime.",
+  "allowed_group_ids": [],
+  "allowed_user_ids": [],
+  "approver_user_ids": [],
+  "bot_mention_names": [
+    "@胖橘"
+  ],
+  "markets": [
+    "TW",
+    "US"
+  ],
+  "max_attempts": 3,
+  "max_source_age_hours": 168,
+  "context_limit": 50,
+  "retention_days": 30,
+  "heartbeat_interval_seconds": 5,
+  "heartbeat_idle_backoff_max_seconds": 60,
+  "lease_seconds": 300,
+  "rag_top_k": 5
+}
